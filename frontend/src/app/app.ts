@@ -831,7 +831,7 @@ export class App implements AfterViewInit {
 
   // Presets API handlers
   fetchPresets() {
-    fetch('http://localhost:3000/api/presets')
+    fetch('/api/presets')
       .then(res => res.json())
       .then(data => {
         this.presets.set(data);
@@ -879,7 +879,7 @@ export class App implements AfterViewInit {
       captionColor: this.captionColor()
     };
 
-    fetch('http://localhost:3000/api/presets', {
+    fetch('/api/presets', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(presetData)
@@ -937,7 +937,7 @@ export class App implements AfterViewInit {
     event.stopPropagation();
     if (!confirm('Are you sure you want to delete this preset?')) return;
 
-    fetch(`http://localhost:3000/api/presets/${id}`, { method: 'DELETE' })
+    fetch(`/api/presets/${id}`, { method: 'DELETE' })
       .then(() => {
         if (this.activePresetId() === id) {
           this.activePresetId.set(null);

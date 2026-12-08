@@ -169,7 +169,11 @@ app.get('/health', (req, res) => {
   res.json({ status: 'healthy', time: new Date() });
 });
 
-app.listen(PORT, () => {
-  console.log(`Graphify Backend running on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Graphify Backend running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
 
