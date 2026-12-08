@@ -5,7 +5,12 @@ const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const PRESETS_FILE = path.join(__dirname, 'presets.json');
+const DEFAULT_PRESETS_FILE = path.join(__dirname, 'presets.json');
+const PRESETS_FILE = process.env.VERCEL ? path.join('/tmp', 'presets.json') : DEFAULT_PRESETS_FILE;
+
+if (process.env.VERCEL && !fs.existsSync(PRESETS_FILE) && fs.existsSync(DEFAULT_PRESETS_FILE)) {
+  fs.copyFileSync(DEFAULT_PRESETS_FILE, PRESETS_FILE);
+}
 
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
